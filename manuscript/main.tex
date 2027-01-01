@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=30mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{link}{RGB}{0,0,145}
+\hypersetup{hypertexnames=false,unicode=true,colorlinks=true,allcolors=link,
+ pdfauthor={Zhongshu Li},pdftitle={Acyclicity of Nondegenerate Violator Spaces in Dimension Two},
+ pdfsubject={Discrete and computational geometry},
+ pdfkeywords={violator spaces, LP-type problems, interval partitions, shellability},pdflang={en},
+ bookmarksopen=true,bookmarksnumbered=true}
+\setlength{\parindent}{16pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.033}
+\clubpenalty=9900\widowpenalty=9900\displaywidowpenalty=9800
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Hd}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\refn}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{ref#1}{[#1]}}}
+\newcommand{\first}[1]{\hypertarget{cite#1}{}\refn{#1}}
+\newcommand{\entry}[2]{\item[\hypertarget{ref#1}{\hyperlink{cite#1}{\normalfont[#1]}}] #2}
+\newcommand{\loc}{\mathrel{\preceq_0}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cut}[2]{#1\smallsetminus{\uparrow}#2}
+\newcommand{\repo}{https://github.com/CARL-JOSEPH-LEE/rank-two-violator-spaces}
+\newcommand{\git}{\repo/blob/e6ac4791c09468c1cd87db1d28af13f6caaeff9b}
+\newcommand{\gold}{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/ca63921056ed174199db937074f99d00fedc523d/lean/Conjectures/SampleCompression/RankTwoIntervalPriority}
+\newcommand{\pcode}[3]{\href{\git/Paper/#1.lean\#L#2}{#3}}
+\newcommand{\gcode}[3]{\href{\gold#1.lean\#L#2}{#3}}
+\begin{document}
+\pdfbookmark[0]{Acyclicity of Nondegenerate Violator Spaces in Dimension Two}{title}
+\begin{center}
+\vspace*{5pt}
+{\fontsize{17.28}{21}\selectfont Acyclicity of Nondegenerate Violator Spaces\\[2pt]in Dimension Two\par}
+\vspace{10pt}
+{\large\hypersetup{urlcolor=black}\href{https://orcid.org/0009-0000-8241-0182}{Zhongshu Li}\par}
+\vspace{2pt}
+{\normalsize\hypersetup{urlcolor=black}\href{https://www.goldbach.tech/}{Our Goldbach Community}\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+A finite violator space records which constraints would change the solution of a subproblem. Its local comparisons can form cycles. We prove that if every subproblem has a unique basis and all bases have size at most two, then an integer-valued function is nondecreasing along each comparison and increases strictly when the two violator sets differ. This answers a question of Rüst and proves Škovroň's Conjecture~4.1 without basis regularity. The key is to order a prescribed partition of a Boolean lattice into intervals whose lower endpoints have size at most two. We characterize the hereditary families that admit such a partition and on which every such partition can be ordered. The extension to upper ideals gives shellings with prescribed restriction faces in codimension two.
+\end{abstract}
+
+\section{Local comparisons and cycles}\label{sec:intro}
+
+Suppose that none of the constraints in $S$ changes the solution on $T$.
+One would like to conclude that $S$ has value at most that of $T$.
+Can we assign values that respect all these comparisons at once?
+In a general violator space even a strict cycle is possible.
+Rüst asked whether uniqueness of the basis rules out cycles in combinatorial dimension two.\first{1}
+We give an affirmative answer.
+
+Let $H$ be finite. A \emph{violator space} on $H$ is a map $V:2^H\to 2^H$ satisfying
+\begin{align*}
+ S\cap V(S)&=\varnothing &&\text{(consistency)},\\
+ S\subseteq T,\quad T\cap V(S)=\varnothing &\ \Longrightarrow\ V(T)=V(S) &&\text{(locality)}.
+\end{align*}
+A \emph{basis} of $S$ is an inclusion-minimal subset $b\subseteq S$ with $V(b)=V(S)$. For $b\subseteq S$, locality and consistency give $V(b)=V(S)$ exactly when $S\cap V(b)=\varnothing$. The largest basis size is the \emph{combinatorial dimension}. The space is \emph{nondegenerate} if each $S$ has a unique basis.
+
+Write $S\loc T$ when $S\cap V(T)=\varnothing$. The space is \emph{acyclic} if the violator set is constant along every closed chain of these comparisons. Equivalently, identify bases having the same violators and compare two classes if some representatives compare. Acyclicity means that the transitive closure on classes is antisymmetric. This agrees with the closed-chain definition of Škovroň.\first{2} To see the equivalence, replace each set in a chain by any of its bases. Comparisons survive because the left side shrinks and the right side keeps its violators. Conversely, bases with the same violators compare in both directions, so a cycle of classes lifts to a closed chain.
+
+\begin{theorem}\label{th:acyclic}
+Every finite nondegenerate violator space of combinatorial dimension at most two is acyclic. In fact there is a map $w:2^H\to\Z$ such that whenever $S\loc T$,
+\begin{equation}\label{eq:rank}
+ w(S)\le w(T)\qquad\text{and}\qquad
+ \bigl(w(S)=w(T)\ \Longleftrightarrow\ V(S)=V(T)\bigr).
+\end{equation}
+\end{theorem}
+
+\newpage
+\Hd{The scope of the question.}
+Škovroň traces the question to a suggestion of Gärtner in 2004. He predicts that every cyclic example in dimension two is degenerate.\refn{2} His numbered Conjecture~4.1 adds \emph{basis regularity}. In dimension $d$ this means that every basis of every set of size at least $d$ has size $d$. Rüst's question on p.~75 of his dissertation omits this assumption.\refn{1}
+The distinction between uniqueness and size matters. Škovroň's Proposition~4.2 gives cyclic examples in dimension two with degeneracy, even under basis regularity, and in dimension three with both regularity and nondegeneracy.\refn{2}
+Thus the unrestricted question in the preprint of Gärtner, Matoušek, Rüst and Škovroň\first{3} has a different answer.
+
+Gärtner, Morris and Rüst proved that every unique sink orientation of a two-dimensional grid is acyclic.\first{4}
+Our proof requires no grid structure. In dimension one Gärtner, Lengler and Szedlák classified all spaces, including degenerate ones, by a minimum rule with repetitions.\first{5}
+
+\Hd{Why an integer value matters.}
+Acyclic violator spaces and LP-type problems are equivalent up to basis equivalence by Theorem~8 of Gärtner et al.\refn{3}
+Our proof produces a value on the original constraint sets. In particular, for $S\subseteq T$ we have $S\loc T$ by consistency. Thus $w$ is monotone, and
+\begin{equation}\label{eq:insert}
+ x\in V(S)\quad\Longleftrightarrow\quad w(S\cup\{x\})>w(S)\qquad(x\in H).
+\end{equation}
+Indeed, a nonviolator leaves $V$ unchanged by locality, whereas a violator must disappear from $V$ when inserted. Equal values on nested sets give equal violators by~\eqref{eq:rank}, so inserting any one constraint gives a strict increase for both sets or for neither. This is the locality condition for an LP-type value.
+
+\Hd{The ordering problem.}
+The sets with a common basis form a Boolean interval. The basis of $H$ is the basis of every set containing it. After removing that interval the remaining sets can have several incomparable maximal members. The difficulty is to find a next basis that answers every remaining query containing it, without changing any of the intervals. We show that the domains left by successive removals can be assembled from simplices along common faces. This is where the bound of two enters.
+
+\section{Ordering a prescribed partition}\label{sec:intervals}
+
+Write $[b,D]=\{S:b\subseteq S\subseteq D\}$. Call the members of $\Q\subseteq 2^H$ queries. A partition of $\Q$ into intervals assigns each query $S$ the lower endpoint $k(S)$ of its block, called its \emph{bottom}. We say the partition \emph{admits priorities} if some $p:2^H\to\N$ satisfies
+\begin{equation}\label{eq:priority}
+ p(k(S))<p(T)\qquad(S\in\Q,\ T\subseteq S,\ T\ne k(S)).
+\end{equation}
+All subsets compete, even those outside $\Q$. Order the subsets of $H$ by increasing $p$, breaking ties arbitrarily. Then $k(S)$ is the first subset of $S$ on the list.
+
+This is Matoušek's acyclicity condition for a cube partition.\first{6} Draw an arrow $[b,D]\to[c,E]$ when $b\subseteq E$. Distinct blocks joined by such an arrow satisfy $p(c)<p(b)$ by the query $E$. Conversely, in the absence of nontrivial cycles, give each bottom the number of blocks reachable from its block, including itself. Along an arrow between distinct blocks the reachable set strictly shrinks, since one cannot return. Give all other subsets a larger number. Each bottom contained in $S$ points to the block of $S$, proving~\eqref{eq:priority}.
+
+\newpage
+\Hd{The domains.}
+A family $\A\subseteq 2^H$ is \emph{hereditary} if it contains all subsets of each of its members. We call its members faces and its maximal faces facets. An \emph{upper ideal} $\Q\subseteq\A$ contains all faces of $\A$ above each of its members. A face $b$ is \emph{free} in $\A$ if it is in just one facet $M$. Equivalently, $M$ is the greatest face containing $b$. For $W\subseteq H$ put $\A[W]=\A\cap 2^W$.
+
+\begin{theorem}\label{th:interval}
+For a finite hereditary family $\A$ the following are equivalent.
+\begin{enumerate}
+\item[(i)] Every $\A[W]$ with a nonempty face has a free singleton.
+\item[(ii)] $\A$ has an interval partition with bottoms of size at most two, and every such partition of $\A$ admits priorities.
+\item[(iii)] $\A$ has such a partition, and for every upper ideal $\Q$ of $\A$, every interval partition of $\Q$ with bottoms of size at most two admits priorities.
+\end{enumerate}
+\end{theorem}
+
+Existence in (iii) concerns $\A$ alone. For example, when $|H|\ge3$ the simplex $2^H$ satisfies (i), but its upper ideal $\{H\}$ has no partition with bottoms of size at most two. On a simplex each restriction has just one facet, so (ii) gives the Boolean case needed for Theorem~\ref{th:acyclic}.
+
+\begin{lemma}\label{lem:fibre}
+Let $V$ be nondegenerate and let $k(S)$ be the unique basis of $S$. For each basis $b$,
+\begin{equation}\label{eq:fibre}
+ \{S:k(S)=b\}=\{S:V(S)=V(b)\}=[b,H\setminus V(b)].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $V(S)=V(T)$, their union avoids the common violator set. By locality it has the same violators. Each of the two bases remains minimal for this value in the union, so uniqueness there gives $k(S)=k(T)$. Conversely equal bases give equal violators. This also explains Rüst's convention that distinct bases have distinct violator sets. It implies uniqueness since a minimal representative always exists.
+
+If $k(S)=b$, then $b\subseteq S$ and consistency gives $S\subseteq H\setminus V(b)$. Every set between these endpoints has $V(S)=V(b)$ by locality.
+\end{proof}
+
+Matoušek and Škovroň noted the correspondence with cube partitions in 2007.\first{7} Brise and Gärtner proved both directions, including that every interval partition of $2^H$ arises this way.\first{8}
+Matoušek's Lemma~4.2 characterizes the \emph{existence} of an acyclic partition of an upper ideal of a simplex under a size bound on its bottoms.\refn{6} Here an arbitrary partition satisfying the bound of two is \emph{given}, and we prove it acyclic.
+
+\begin{proof}[Proof of Theorem~\ref{th:acyclic} from Theorem~\ref{th:interval}]
+Take priorities for the partition~\eqref{eq:fibre} and put $w(S)=-p(k(S))$. If $S\loc T$, locality gives
+\[
+ V(S\cup T)=V(T),\qquad k(S\cup T)=k(T).
+\]
+The subset $k(S)$ competes in the query $S\cup T$. Hence $p(k(T))\le p(k(S))$, strictly unless $k(T)=k(S)$. Lemma~\ref{lem:fibre} gives~\eqref{eq:rank}. Along a closed chain of comparisons the integer value cannot increase strictly, so the violator set is constant.
+\end{proof}
+
+\Hd{An application to scenario decisions.}
+In Calafiore's setting,\first{9} fix a finite list and let $V(S)$ be the omitted indices whose observations the decision on $S$ rejects. For a projective rule this is a violator space. A sublist $S\subseteq T$ succeeds on $T$ if $T\cap V(S)=\varnothing$, equivalently $V(S)=V(T)$ by locality and consistency. Thus the minimal successful sublists are exactly the bases. If each $T$ has just one and all have size at most two, the rule is ordered on this list in the sense of Definition~5 of Calafiore. Indeed, success is precisely equality of the two values in~\eqref{eq:rank}.
+
+\Hd{Two elementary facts about blocks.}
+Queries with the same bottom are closed under unions. Also,
+\begin{equation}\label{eq:keep}
+ k(S)\subseteq T\subseteq S\quad\Longrightarrow\quad T\in\Q,\quad k(T)=k(S)
+ \qquad(S\in\Q).
+\end{equation}
+Conversely these two properties, together with $k(S)\subseteq S$, describe interval partitions. The union of the queries with a given bottom is again one of them, and~\eqref{eq:keep} fills in the entire interval up to this union.
+
+\section{Finding and removing the first block}\label{sec:forward}
+
+If the bottom of the block containing $H$ is $\{x,y\}$, the faces left in $2^H$ after that block is removed form
+\[
+ 2^{H\setminus\{x\}}\ \cup\ 2^{H\setminus\{y\}}.
+\]
+The two simplices meet along $2^{H\setminus\{x,y\}}$. We use this description recursively.
+
+Start with the void family and the simplices $2^M$, including $2^\varnothing$. Allow a union $\C\cup\D$ of two families already constructed if there is a common face $P$ such that
+\begin{equation}\label{eq:sep}
+ C\cap D\subseteq P\qquad(C\in\C,\ D\in\D).
+\end{equation}
+Call the resulting families \emph{glued}. They are hereditary. The intersection of the two families is $2^P$, and a vertex outside $P$ occurs on at most one side.
+
+\begin{lemma}\label{lem:glue}
+A hereditary family satisfies Theorem~\ref{th:interval}\,(i) if and only if it is glued. Moreover, if $\A$ is glued and $R\in\A$, then either $\A=2^R$ or some free singleton lies outside $R$.
+\end{lemma}
+\begin{proof}
+Prove the last assertion by induction on the construction. In a simplex any vertex outside $R$ works. In a union along $P$, suppose $R\in\C$. If $\D=2^P$, apply induction to $\C$. Otherwise apply induction in $\D$ with the face $P$. The resulting vertex lies outside $P$, hence belongs to no face of $\C$. It remains free in the union and lies outside $R$.
+
+Restriction to $W$ preserves the construction, with $P$ replaced by $P\cap W$. Apply the assertion just proved with $R=\varnothing$ in every restriction having a nonempty face.
+
+Conversely, suppose (i) holds. If there are no vertices, the family is void or $2^\varnothing$. Otherwise choose a free singleton $\{x\}$ with greatest coface $M$. Deleting all faces containing $x$ leaves an induced restriction, which is glued by induction on the number of faces. Reattach $2^M$ along $M\setminus\{x\}$.
+\end{proof}
+
+The same vertex deletions give an interval partition with bottoms of size at most one. Each deletion removes $[\{x\},M]$, and the empty face, if left, forms a block by itself.
+
+For a face $b$ write $\cut{\A}{b}=\{S\in\A:b\nsubseteq S\}$. A deletion of a free face removes the interval from that face to its greatest coface. We need to stay within the class of Lemma~\ref{lem:glue} even when the face is a pair.
+
+\begin{lemma}\label{lem:cut}
+If $\A$ is glued and $b$ is free with $|b|\le2$, then $\cut{\A}{b}$ is glued.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be the greatest face containing $b$. Fix $W\subseteq H$. Every face removed in the restriction $\A[W]$ lies in $R=M\cap W$. This is itself a face of $\A[W]$.
+
+If $\A[W]\ne 2^R$, Lemma~\ref{lem:glue} gives a free singleton outside $R$. It survives with all its cofaces. If $\A[W]=2^R$, the surviving family is $\cut{2^M}{b}$ restricted to $W$. For $b=\varnothing$ this family is void. For a singleton $b$ it is a simplex, and for a pair it is a restriction of the union of two simplices displayed above. These families are glued. In either case, whenever a nonempty face survives there is a free singleton. Apply Lemma~\ref{lem:glue} again.
+\end{proof}
+
+\begin{lemma}\label{lem:first}
+Let $\Q$ be a nonempty upper ideal of a glued family $\A$. In any interval partition of $\Q$, some bottom $b$ satisfies
+\[
+ S\in\A,\quad b\subseteq S\quad\Longrightarrow\quad S\in\Q,\quad k(S)=b.
+\]
+\end{lemma}
+
+\begin{proof}
+We prove the assertion for any choice satisfying~\eqref{eq:keep} with $k(S)\in\Q$ and $k(S)\subseteq S$, by induction on the construction of $\A$. In a simplex with at least one query, its top is a query. The bottom chosen there works by~\eqref{eq:keep}.
+
+For a union $\C\cup\D$ along $P$ use the induction on each side that contains a query. On either side the available queries still form an upper ideal. Heredity keeps the chosen bottom on that side, and~\eqref{eq:keep} is inherited.
+
+If a resulting bottom is not contained in $P$, it is contained in no face on the other side and therefore works globally. Otherwise a bottom contained in $P$ makes $P$ a query by upward closure. Both sides now contain a query. If neither side supplies a bottom outside $2^P$, the two bottoms must both equal $k(P)$. This common choice works on the union.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:interval}, (i) $\Rightarrow$ (iii)]
+By Lemma~\ref{lem:glue} the family is glued and the singleton construction gives existence. Fix a partition as in (iii). Induct on the number of queries. With no queries take $p=0$. Otherwise let $b$ be as in Lemma~\ref{lem:first}. All its cofaces lie in its block, so its top is the greatest coface of $b$ in $\A$.
+
+By Lemma~\ref{lem:cut}, $\cut{\A}{b}$ is glued. The remaining queries form an upper ideal there, with all other blocks intact. Add one to the inductive priorities on $2^H$ and give $b$ priority zero. The deleted queries choose $b$, and no remaining query contains $b$.
+\end{proof}
+
+\section{Recovering the domain from its partitions}\label{sec:converse}
+
+The implication (iii) $\Rightarrow$ (ii) follows by taking $\Q=\A$.
+Condition (ii) controls only partitions of the whole family. To apply it to a smaller family, we delete a single block that can always be restored.
+
+\begin{lemma}\label{lem:small}
+Suppose a nonempty hereditary family has a partition admitting priorities. Then some block consists of all faces containing its bottom. If all bottoms have size at most one, the family is glued.
+\end{lemma}
+\begin{proof}
+Minimize $p$ among the faces of $\A$, and let $b$ be a minimizer.
+By~\eqref{eq:priority}, $k(b)=b$, and in fact $k(S)=b$ whenever $b\subseteq S\in\A$. This proves the first assertion.
+
+For the second, induct on the number of faces, including the void family as a base case. If $b=\varnothing$, the whole family is one interval and is a simplex. If $b=\{x\}$, the surviving partition retains its priorities. Apply induction and reattach the simplex on the top of the deleted block as in Lemma~\ref{lem:glue}.
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+If $\C$ is glued, $T\in\C$ and $y\in T$, then $\C$ has a partition with bottoms of size at most one and with $[\{y\},T]$ as a block.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:glue} we may delete free singletons outside $T$ until only $2^T$ remains. Each step preserves $T$ and leaves an induced restriction. Keep the deleted intervals and partition the last simplex into $[\{y\},T]$ and $[\varnothing,T\setminus\{y\}]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:interval}, (ii) $\Rightarrow$ (i)]
+We prove that $\A$ is glued by induction on its number of faces. The void case is immediate. Choose a partition as in (ii). Since it admits priorities, Lemma~\ref{lem:small} gives a block $[b,M]$ containing all faces above $b$. Set $\C=\cut{\A}{b}$.
+
+The other blocks witness existence in (ii) for $\C$. Moreover, \emph{any} partition of $\C$ with bottoms of size at most two extends to one of $\A$ by restoring $[b,M]$. Its priorities on $\A$ still work on $\C$. Hence $\C$ satisfies (ii) and is glued by induction.
+
+An empty or singleton $b$ is handled as in Lemma~\ref{lem:small}. Suppose $b=\{x,y\}$ and put $T=M\setminus\{x\}$. Apply Lemma~\ref{lem:root} to $\C,T,y$. Enlarge just the block $[\{y\},T]$ to $[\{y\},M]$. This works because
+\[
+ [\{y\},M]=[\{y\},M\setminus\{x\}]\ \dot\cup\ [\{x,y\},M].
+\]
+We now have a partition of $\A$ with bottoms of size at most one. Applying (ii) to \emph{this} partition gives priorities, so Lemma~\ref{lem:small} makes $\A$ glued. Lemma~\ref{lem:glue} gives (i).
+\end{proof}
+
+\section{Prescribed shellings and the size bound}\label{sec:sharp}
+
+\Hd{Shelling with fixed restriction faces.}
+The families satisfying Theorem~\ref{th:interval}\,(i) are the $1$-collapsible complexes. Indeed, the singleton deletions of Section~\ref{sec:forward} leave at most the empty face. Conversely, a $1$-collapse sequence can be reversed by starting with a simplex or the void family and reattaching each deleted vertex as in Lemma~\ref{lem:glue}. A free face of size at most two can be deleted by an elementary $2$-collapse. Tancer's greedy theorem\first{10} allows any such first step in a $2$-collapsible complex while preserving $2$-collapsibility. Here we must keep all the prescribed blocks. Reversing the deletion order on the whole complex gives an $S$-partition in the terminology of Chari, as recalled by Björner and Wachs.\first{11} Indeed, every prefix in that reversed order is a hereditary family.
+
+For a pure simplicial complex, a shelling is an order of its facets in which the faces contributed for the first time by each facet $F$ form an interval $[R_F,F]$. The face $R_F$ is its restriction face.\refn{11} We include the empty face, first contributed by the first facet.
+
+\begin{corollary}\label{cor:shell}
+Let $\K$ be a pure $d$-dimensional complex on $d+3$ vertices. Suppose its faces are partitioned into intervals $[R_F,F]$, one for each facet $F$. There is a shelling with exactly these restriction faces.
+\end{corollary}
+\begin{proof}
+Taking complements in the vertex set $H$ converts $\K$ to an upper ideal of $2^H$. The corresponding intervals $[H\setminus F,H\setminus R_F]$ have two-element bottoms. Use Theorem~\ref{th:interval}\,(iii) on the simplex and order the facets by increasing $p(H\setminus F)$, breaking ties arbitrarily.
+For $S\in[R_F,F]$, every other facet $G$ containing $S$ has $H\setminus G\subseteq H\setminus S$. By~\eqref{eq:priority} it follows that $F$ precedes $G$. Thus each face first appears with its designated facet.
+\end{proof}
+
+Culbertson, Dochtermann, Guralnik and Stiller\first{12} prove that a partial shelling of a shellable complex in this range can be extended. Here the prescribed data consist of the blocks, with no initial order. For clique complexes of chordal graphs the pair deletion in Lemma~\ref{lem:cut} also has a graph formulation, the deletion of an edge in a unique maximal clique.\refn{12}
+
+\Hd{Why the bound is two.}
+The three-constraint example of Gärtner et al.\refn{3} agrees on nonempty sets with the choice rule in Example~1 of Brandt and Harrenstein.\first{13} Writing subsets by concatenation, its blocks are
+\begin{equation}\label{eq:cycle}
+ [\varnothing,\varnothing],\quad [a,ab],\quad [b,bc],\quad [c,ac],\quad [abc,abc].
+\end{equation}
+The three middle blocks force $p(a)<p(b)<p(c)<p(a)$. Removing the last block leaves a partition of the boundary of a triangle. Each vertex belongs to two edges, so no singleton is free. Yet the one-point intervals admit priorities by decreasing cardinality. Thus in Theorem~\ref{th:interval}\,(ii) one cannot replace \emph{every} by \emph{some}.
+
+On the whole simplex, give all members of $[b,D]$ the violator set $H\setminus D$. Each set avoids its violators, and enlarging it without meeting them keeps it in its block. The tops are distinct, so each bottom is the unique basis of the members of its block. Now $a\loc c\loc b\loc a$ with distinct violator sets. The full set has basis size three.
+
+There is a related issue with Theorem~1 of Lehmann's preprint.\first{14} It asserts that the Outcast condition~\eqref{eq:keep} on the Boolean lattice suffices to make $k(S)$ the greatest subset of $S$ in some total order. Reversing this order would give priorities, contradicted by~\eqref{eq:cycle}. The last step of the proposed proof infers $B\nsubseteq A$ from $k(B)>k(A)$ in a linear extension of inclusion on fixed points. But if $a<b$ in the extension, take $A=ab$ and $B=b$. Then $B\subseteq A$ and $k(B)=b>a=k(A)$.
+
+\section{Formal proofs}\label{sec:formal}
+The \href{\repo}{Lean project} fixes Lean~4.36.0 and the Mathlib revision. Four modules are linked at their earliest public commit in Goldbach. They encode a partition by its choice of bottom. The accompanying modules prove the interval formulation and the applications. The two proofs of Lemma~\ref{lem:cut} use restrictions here and an attachment argument in the original formalization.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.30\linewidth}p{.66\linewidth}@{}}
+\toprule
+Result & Lean proofs and definitions\\
+\midrule
+Theorem~\ref{th:acyclic}, \eqref{eq:insert} & \pcode{Violators}{39-L105}{Integer potential}, \pcode{Violators}{108-L144}{acyclicity}, \pcode{Consequences}{65-L90}{insertion test}\\
+Lemma~\ref{lem:fibre} & \pcode{Violators}{34-L35}{Bases}, \pcode{Consequences}{12-L43}{existence and uniqueness conventions}, \pcode{Consequences}{46-L61}{fibers}\\
+Scenario decisions & \pcode{Consequences}{93-L129}{Success and equality of values}\\
+\eqref{eq:priority}, cube comparison & \gcode{/Priorities}{106-L113}{Intervals and priorities}, \pcode{Cubes}{92-L136}{cube order}\\
+\eqref{eq:keep} and unions & \gcode{/Priorities}{67-L69}{Stability}, \gcode{/Priorities}{154-L167}{unions}, \pcode{Cubes}{44-L77}{General intervals}, \pcode{Intervals}{13-L39}{upper ideals}\\
+Theorem~\ref{th:interval} & \gcode{}{55-L97}{Domain classification}, \pcode{Intervals}{42-L57}{prescribed partitions}, \pcode{Violators}{12-L31}{simplex}\\
+Lemma~\ref{lem:glue} & \gcode{/Domains}{13-L34}{Gluing}, \gcode{/Domains}{132-L158}{outside a face}, \gcode{/Domains}{198-L256}{induced restrictions}\\
+Lemma~\ref{lem:cut} & \pcode{Cubes}{14-L41}{By restriction}, \gcode{/Domains}{50-L101}{attachment}, \gcode{/Priorities}{13-L52}{original deletion proof}\\
+Lemma~\ref{lem:first}, (i) to (iii) & \gcode{/Priorities}{186-L216}{First bottom}, \gcode{/Priorities}{115-L140}{remaining blocks}, \gcode{/Priorities}{219-L248}{induction}\\
+Lemma~\ref{lem:small} & \pcode{Cubes}{79-L88}{Minimum}, \gcode{/Obstruction}{223-L245}{free face}, \gcode{/Obstruction}{248-L259}{singleton elimination}\\
+Lemma~\ref{lem:root}, (ii) to (i) & \gcode{/Obstruction}{116-L164}{Prescribed singleton block}, \gcode{/Obstruction}{180-L207}{pair restoration}, \gcode{/Obstruction}{261-L290}{converse}\\
+Corollary~\ref{cor:shell} & \pcode{Shelling}{12-L85}{Complements and first containing facets}\\
+Example~\eqref{eq:cycle} & \pcode{Sharp}{10-L33}{Three-point example}, \pcode{Sharp}{35-L54}{cycle and incompatible priorities}, \pcode{Sharp}{60-L66}{boundary}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{\git/Audit.lean\#L1-L94}{axiom audit} covers 71 theorems and reports only propositional extensionality, classical choice and quotient soundness. The scenario application takes the success test on a fixed list as input. The shelling proof gives strict precedence of the designated facet over every other containing facet.
+
+\Hd{Acknowledgments.}
+I thank \href{https://www.goldbach.tech/}{Our Goldbach Community} for the research platform and proof verification infrastructure, and the Lean and Mathlib contributors for the formalization tools.
+
+\Hd{Use of AI.}
+OpenAI models working in Codex developed the arguments and the Lean proofs, searched the literature and drafted the manuscript. Separate AI agents assisted with review and revision. Lean checks the formal statements. The historical interpretation and comparisons with earlier results require separate judgment.
+
+\clearpage
+\section*{References}
+\begingroup
+\small
+\begin{list}{}{\setlength{\leftmargin}{2.15em}\setlength{\labelwidth}{1.70em}\setlength{\labelsep}{.45em}\setlength{\itemsep}{.42em}\setlength{\parsep}{0pt}}
+\entry{1}{L.~Y. Rüst. \href{https://people.inf.ethz.ch/emo/DoctThesisFiles/ruest07.pdf\#page=85}{The P-Matrix Linear Complementarity Problem --- Generalizations and Specializations}. Doctoral dissertation 17387, ETH Zürich, 2007, \S4.4, p.~75.}
+\entry{2}{P.~Škovroň. \href{https://dspace.cuni.cz/handle/20.500.11956/12610}{Abstract Models of Optimization Problems}. Doctoral dissertation, Charles University, Prague, 2007. \href{https://dspace.cuni.cz/bitstream/handle/20.500.11956/12610/140038960.pdf?isAllowed=y\&sequence=1\#page=21}{Definitions 1.10--1.12}, \href{https://dspace.cuni.cz/bitstream/handle/20.500.11956/12610/140038960.pdf?isAllowed=y\&sequence=1\#page=22}{Definition~1.13}, \href{https://dspace.cuni.cz/bitstream/handle/20.500.11956/12610/140038960.pdf?isAllowed=y\&sequence=1\#page=59}{Conjecture 4.1 and Proposition 4.2, p.~49}.}
+\entry{3}{B.~Gärtner, J.~Matoušek, L.~Rüst and P.~Škovroň. \href{https://doi.org/10.1016/j.dam.2007.08.048}{Violator spaces: structure and algorithms}. \emph{Discrete Appl. Math.} \textbf{156} (2008), 2124--2141. \href{https://arxiv.org/pdf/cs/0606087v3\#page=7}{Preprint, Theorem~8}, \href{https://arxiv.org/pdf/cs/0606087v3\#page=8}{Definition~10}, \href{https://arxiv.org/pdf/cs/0606087v3\#page=9}{three-constraint example} and \href{https://arxiv.org/pdf/cs/0606087v3\#page=26}{final question}.}
+\entry{4}{B.~Gärtner, W.~D. Morris, Jr. and L.~Rüst. \href{https://doi.org/10.1007/s00453-007-9090-x}{Unique sink orientations of grids}. \emph{Algorithmica} \textbf{51} (2008), 200--235. \href{https://people.inf.ethz.ch/gaertner/subdir/texts/own_work/ipco.pdf\#page=6}{Conference version, Theorem~3}.}
+\entry{5}{B.~Gärtner, J.~Lengler and M.~Szedlák. \href{https://doi.org/10.4230/LIPIcs.SoCG.2016.40}{Random sampling with removal}. \emph{SoCG 2016}, LIPIcs \textbf{51}, 40:1--40:16. \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol051-socg2016/LIPIcs.SoCG.2016.40/LIPIcs.SoCG.2016.40.pdf\#page=14}{Lemma~21}.}
+\entry{6}{J.~Matoušek. \href{https://doi.org/10.1007/s00454-008-9085-7}{Removing degeneracy in LP-type problems revisited}. \emph{Discrete Comput. Geom.} \textbf{42} (2009), 517--526. \href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/5d75539f-0656-42b8-b425-63f7e849e441/content\#page=7}{Cube partitions} and \href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/5d75539f-0656-42b8-b425-63f7e849e441/content\#page=9}{Lemma~4.2}.}
+\entry{7}{J.~Matoušek and P.~Škovroň. \href{https://doi.org/10.4086/toc.2007.v003a008}{Removing degeneracy may require a large dimension increase}. \emph{Theory Comput.} \textbf{3} (2007), 159--177. \href{https://theoryofcomputing.org/articles/v003a008/v003a008.pdf\#page=7}{Cube correspondence, p.~165}.}
+\entry{8}{Y.~Brise and B.~Gärtner. \href{https://doi.org/10.1016/j.comgeo.2010.09.003}{Clarkson's algorithm for violator spaces}. \emph{Comput. Geom.} \textbf{44} (2011), 70--81. \href{https://arxiv.org/pdf/0906.4706v2\#page=19}{Preprint, Lemma~4.5} and \href{https://arxiv.org/pdf/0906.4706v2\#page=20}{Theorem~4.6}.}
+\entry{9}{G.~C. Calafiore. \href{https://arxiv.org/pdf/2612.34351v1\#page=8}{Foundations and limits of risk guarantees for scenario decisions}. Preprint arXiv:2612.34351 (2026), \S2.5.}
+\entry{10}{M.~Tancer. \href{https://doi.org/10.4086/cjtcs.2010.003}{$d$-collapsibility is NP-complete for $d\ge4$}. \emph{Chicago J. Theoret. Comput. Sci.} (2010), Article 3, 1--28. \href{https://cjtcs.cs.uchicago.edu/articles/2010/3/cj10-03-1.pdf\#page=2}{Theorem~1.2(i)}.}
+\entry{11}{A.~Björner and M.~L. Wachs. \href{https://doi.org/10.1090/S0002-9947-96-01534-6}{Shellable nonpure complexes and posets. I}. \emph{Trans. Amer. Math. Soc.} \textbf{348} (1996), 1299--1327. \href{https://www.math.miami.edu/~wachs/papers/nonpure1.pdf\#page=6}{Proposition~2.5} and \href{https://www.math.miami.edu/~wachs/papers/nonpure1.pdf\#page=7}{Remark~2.10}.}
+\entry{12}{J.~Culbertson, A.~Dochtermann, D.~P. Guralnik and P.~F. Stiller. \href{https://doi.org/10.37236/9120}{Extendable shellability for $d$-dimensional complexes on $d+3$ vertices}. \emph{Electron. J. Combin.} \textbf{27} (2020), P3.46. \href{https://arxiv.org/pdf/1908.07155v2\#page=2}{Preprint, Theorem~1.1} and \href{https://arxiv.org/pdf/1908.07155v2\#page=4}{Lemma~3.2}.}
+\entry{13}{F.~Brandt and P.~Harrenstein. \href{https://doi.org/10.1016/j.jet.2011.03.006}{Set-rationalizable choice and self-stability}. \emph{J. Econom. Theory} \textbf{146} (2011), 1721--1731. \href{https://arxiv.org/pdf/0910.3580v4\#page=6}{Preprint, Example~1}.}
+\entry{14}{D.~Lehmann. \href{https://arxiv.org/pdf/2107.02798v1}{Representing choice functions by a total hyper-order}. arXiv:2107.02798 (2021), Theorem~1.}
+\end{list}
+\endgroup
+\end{document}
