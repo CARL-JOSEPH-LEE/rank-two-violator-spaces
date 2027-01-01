@@ -1,5 +1,10 @@
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
 /- The upstream bundle imports Mathlib. -/
-import Conjectures.SampleCompression.RankTwoIntervalPriority
+public import Conjectures.SampleCompression.RankTwoIntervalPriority
+
+@[expose] public section
 
 namespace IntervalPriorityApplication
 

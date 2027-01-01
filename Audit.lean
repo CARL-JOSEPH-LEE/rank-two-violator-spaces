@@ -1,4 +1,9 @@
-import Paper
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper
+
+@[expose] public section
 
 /- Check the transitive axiom set of each named theorem, including upstream proofs. -/
 

@@ -1,4 +1,9 @@
-import Paper.Violators
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Violators
+
+@[expose] public section
 
 /-! Complementing a prescribed partition of the faces of a simplicial
     complex. The conclusion says which facet is first at each face. -/

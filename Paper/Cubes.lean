@@ -1,4 +1,9 @@
-import Paper.Intervals
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Intervals
+
+@[expose] public section
 
 /-! Ordering general cube partitions, and an induced-restriction proof of
     the deletion lemma which avoids a second induction over attachments. -/

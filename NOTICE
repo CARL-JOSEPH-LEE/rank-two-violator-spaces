@@ -1,3 +1,10 @@
+Palomar edition of rank-two-violator-spaces
+
+The historical notice below describes the original sources at a23d771b66df8b9b038020e864bdf0b4cb22290a.
+The Lean files in this edition have been adapted to the Lean module system.
+Historical hashes and byte-for-byte statements refer to the pre-migration sources.
+All original credits remain in force. Challenge and Solution are new comparison modules.
+
 Acyclicity of Nondegenerate Violator Spaces in Dimension Two
 Copyright 2027 Zhongshu Li
 

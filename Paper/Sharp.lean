@@ -1,4 +1,9 @@
-import Paper.Violators
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Violators
+
+@[expose] public section
 
 /-! Gärtner et al., §3.1, pp. 9–10. See also Brandt and Harrenstein, Example 1.
     The latter gives the corresponding choice on nonempty sets. -/

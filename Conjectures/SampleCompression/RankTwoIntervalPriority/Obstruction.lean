@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.SampleCompression.RankTwoIntervalPriority.Domains
-import Conjectures.SampleCompression.RankTwoIntervalPriority.Priorities
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.SampleCompression.RankTwoIntervalPriority.Domains
+public import Conjectures.SampleCompression.RankTwoIntervalPriority.Priorities
+
+@[expose] public section
 
 namespace PairBasis
 

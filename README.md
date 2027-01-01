@@ -102,3 +102,14 @@ tectonic manuscript/main.tex
 [Goldbach 原始提交](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ca63921056ed174199db937074f99d00fedc523d)对应题目 `L-sample-compression-rank-two-interval-priority`。本仓库逐字保留这四个模块，另在 [Paper](Paper) 中补充违约空间及应用的形式化证明。原题文献、相关工作及人工智能使用说明见论文。感谢 [Our Goldbach Community](https://www.goldbach.tech/) 和 Lean、Mathlib 社区。来源说明见 [NOTICE](NOTICE)。
 
 英文预印本于 2027 年 1 月 1 日在 Hexagon 公开，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。仓库代码采用 [Apache 2.0](LICENSE) 许可。引用形式化证明时，请注明所用的 Git 提交哈希。
+
+## Palomar 核验版本
+
+本分支将论文配套代码迁移到 Lean 模块系统。上文的历史链接、文件哈希及原样保留的说明均对应[迁移前的版本](https://github.com/CARL-JOSEPH-LEE/rank-two-violator-spaces/tree/a23d771b66df8b9b038020e864bdf0b4cb22290a)。
+
+核验范围见[独立命题](Challenge.lean)、[证明入口](Solution.lean)和[来源与范围说明](formalization.yaml)。命题文件按核验规范留空。证明入口单独导入已证明的模块，不导入命题文件。
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+```

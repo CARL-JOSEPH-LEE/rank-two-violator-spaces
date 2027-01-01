@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Acyclicity of Nondegenerate Violator Spaces in Dimension Two
+  description: A finite nondegenerate violator space whose bases have size at most two is acyclic. An
+    integer potential is nondecreasing under local comparison, and increases strictly whenever the violator
+    sets differ. No basis regularity assumption is needed.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - math.CO
+  - cs.CG
+  msc2020:
+  - 06A07
+  - 05D05
+sources:
+- title: Acyclicity of Nondegenerate Violator Spaces in Dimension Two
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2701.00150v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: Rüst, 2007 dissertation, p. 75
+  id: https://people.inf.ethz.ch/emo/DoctThesisFiles/ruest07.pdf#page=85
+  relationship: background
+  note: Question without basis regularity.
+- title: Škovroň, 2007 dissertation, Conjecture 4.1
+  id: https://dspace.cuni.cz/bitstream/handle/20.500.11956/12610/140038960.pdf?isAllowed=y&sequence=1#page=59
+  relationship: background
+  note: Basis-regular version and discussion of degeneracy.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/rank-two-violator-spaces/tree/a23d771b66df8b9b038020e864bdf0b4cb22290a
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/ca63921056ed174199db937074f99d00fedc523d/lean/Conjectures/SampleCompression/RankTwoIntervalPriority/Priorities.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/ca63921056ed174199db937074f99d00fedc523d/lean/Conjectures/SampleCompression/RankTwoIntervalPriority.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: All constraint subsets are finite subsets of the ground set U. Consistency, locality, unique
+    minimal bases and dimension at most two are explicit. The codomain of V need not be restricted to
+    U, which also admits the usual V taking values in subsets of U. The cycle conclusion uses the transitive
+    closure of local comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: All constraint subsets are finite subsets of the ground set U. Consistency, locality, unique
+    minimal bases and dimension at most two are explicit. The codomain of V need not be restricted to
+    U, which also admits the usual V taking values in subsets of U. The cycle conclusion uses the transitive
+    closure of local comparison.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Theorem 1.1, potential
+    lean: Registry.potential
+    module: Solution
+    status: proved
+    note: Local comparison admits an integer potential detecting every change in the violator set.
+  - source: Theorem 1.1, acyclicity
+    lean: Registry.acyclic
+    module: Solution
+    status: proved
+    note: Mutually reachable subinstances have the same violators and mutually reachable bases coincide.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.

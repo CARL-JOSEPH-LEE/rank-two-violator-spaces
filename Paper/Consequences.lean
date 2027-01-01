@@ -1,4 +1,9 @@
-import Paper.Violators
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Violators
+
+@[expose] public section
 
 /-! The two conventions for nondegeneracy and an integer value on the
     original constraints. All quantifiers are restricted to a finite ground set. -/

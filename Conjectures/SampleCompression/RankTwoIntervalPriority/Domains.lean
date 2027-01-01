@@ -1,4 +1,9 @@
-import Mathlib
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+
+@[expose] public section
 
 namespace PairBasis
 
