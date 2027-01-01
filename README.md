@@ -2,9 +2,11 @@
 
 **不会。** 在有限的非退化违约空间（violator space）中，如果每个基至多含两条约束，就能给所有子问题同时赋予整数值。沿任何一次局部比较，数值都不会下降。只要违反当前解的约束集合发生变化，数值就严格上升。因此，一条首尾相接的比较链上，所有子问题的违反集都相同。
 
-[阅读英文论文](manuscript/main.pdf) · [论文源文件](manuscript/main.tex) · [原问题](https://people.inf.ethz.ch/emo/DoctThesisFiles/ruest07.pdf#page=85) · [形式化证明索引](#形式化证明索引) · [本地复现](#本地复现)
+**Hexagon 英文预印本**　[Acyclicity of Nondegenerate Violator Spaces in Dimension Two](https://hexagonmath.org/2701.00150v1)
 
-Zhongshu Li · [Our Goldbach Community](https://www.goldbach.tech/)
+[Zhongshu Li](https://hexagonmath.org/users/user_abbd0e08-0f77-45cf-b74a-f015d55821b1) · 2701.00150v1 · [阅读 PDF（8 页）](https://hexagonmath.org/pdf/2701.00150v1) · [下载 LaTeX 源码](https://hexagonmath.org/src/2701.00150v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2701.00150v1) · [引用信息](CITATION.cff)
+
+[仓库版 PDF](manuscript/main.pdf) · [仓库版源码](manuscript/main.tex) · [原问题](https://people.inf.ethz.ch/emo/DoctThesisFiles/ruest07.pdf#page=85) · [形式化证明索引](#形式化证明索引) · [本地复现](#本地复现)
 
 ## 第三条约束怎样带来了循环
 
@@ -97,6 +99,6 @@ tectonic manuscript/main.tex
 
 ## 出处与许可
 
-[Goldbach 原始提交](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ca63921056ed174199db937074f99d00fedc523d)对应题目 `L-sample-compression-rank-two-interval-priority`。本仓库逐字保留这四个模块，另在 [Paper](Paper) 中补充违约空间及应用的形式化证明。原题文献、相关工作及人工智能使用说明见论文。感谢 Our Goldbach Community 和 Lean、Mathlib 社区。
+[Goldbach 原始提交](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ca63921056ed174199db937074f99d00fedc523d)对应题目 `L-sample-compression-rank-two-interval-priority`。本仓库逐字保留这四个模块，另在 [Paper](Paper) 中补充违约空间及应用的形式化证明。原题文献、相关工作及人工智能使用说明见论文。感谢 [Our Goldbach Community](https://www.goldbach.tech/) 和 Lean、Mathlib 社区。来源说明见 [NOTICE](NOTICE)。
 
-项目按 [Apache 2.0 许可](LICENSE)发布。来源说明见 [NOTICE](NOTICE)，引用信息见 [CITATION.cff](CITATION.cff)。
+英文预印本于 2027 年 1 月 1 日在 Hexagon 公开，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。仓库代码采用 [Apache 2.0](LICENSE) 许可。引用形式化证明时，请注明所用的 Git 提交哈希。

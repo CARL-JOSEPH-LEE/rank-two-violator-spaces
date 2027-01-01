@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "引用本形式化项目时，请注明作者、题名及使用的提交。原始证明的出处见 NOTICE。"
+message: "引用论文请使用 Hexagon 预印本编号 2701.00150v1。引用形式化证明请注明作者、题名与所用提交。原始证明的出处见 NOTICE。"
 type: software
 title: "Acyclicity of Nondegenerate Violator Spaces in Dimension Two"
 authors:
@@ -8,9 +8,26 @@ authors:
     orcid: "https://orcid.org/0009-0000-8241-0182"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/rank-two-violator-spaces"
 license: Apache-2.0
+url: "https://hexagonmath.org/2701.00150v1"
+date-released: "2027-01-01"
 keywords:
   - violator spaces
   - LP-type problems
   - interval partitions
   - shellability
   - Lean
+preferred-citation:
+  type: report
+  title: "Acyclicity of Nondegenerate Violator Spaces in Dimension Two"
+  authors:
+    - family-names: Li
+      given-names: Zhongshu
+      orcid: "https://orcid.org/0009-0000-8241-0182"
+  year: 2027
+  date-published: "2027-01-01"
+  institution:
+    name: "Hexagon"
+  number: "2701.00150v1"
+  url: "https://hexagonmath.org/2701.00150v1"
+  license: CC-BY-4.0
+  notes: "Hexagon preprint, version 1. Lean 4 proofs are available in the accompanying repository."
