@@ -1,0 +1,17 @@
+Acyclicity of Nondegenerate Violator Spaces in Dimension Two
+Copyright 2027 Zhongshu Li
+
+The four files under Conjectures/SampleCompression are unmodified
+copies of the proof contributed by Zhongshu Li to the Our Goldbach
+Community project goldbach-proofs, licensed under Apache-2.0.
+
+Source: https://github.com/CGandGameEngineLearner/goldbach-proofs
+Revision: ca63921056ed174199db937074f99d00fedc523d
+Path: lean/Conjectures/SampleCompression/RankTwoIntervalPriority.lean
+      lean/Conjectures/SampleCompression/RankTwoIntervalPriority/*.lean
+Task: L-sample-compression-rank-two-interval-priority
+
+The paper-specific Lean modules, audit and manuscript are included
+under the Apache License, Version 2.0. Lean, Mathlib and their dependencies
+remain under their respective licenses. Bibliographic references and
+links to third-party works do not imply redistribution of those works.

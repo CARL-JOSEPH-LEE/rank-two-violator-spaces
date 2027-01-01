@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "引用本形式化项目时，请注明作者、题名及使用的提交。原始证明的出处见 NOTICE。"
+type: software
+title: "Acyclicity of Nondegenerate Violator Spaces in Dimension Two"
+authors:
+  - family-names: Li
+    given-names: Zhongshu
+    orcid: "https://orcid.org/0009-0000-8241-0182"
+repository-code: "https://github.com/CARL-JOSEPH-LEE/rank-two-violator-spaces"
+license: Apache-2.0
+keywords:
+  - violator spaces
+  - LP-type problems
+  - interval partitions
+  - shellability
+  - Lean
