@@ -1,4 +1,4 @@
-import Mathlib
+/- The upstream bundle imports Mathlib. -/
 import Conjectures.SampleCompression.RankTwoIntervalPriority
 
 namespace IntervalPriorityApplication

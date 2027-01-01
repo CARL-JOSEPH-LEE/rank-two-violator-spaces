@@ -1,7 +1,7 @@
 import Paper.Violators
 
-/-! The three-alternative example of Brandt and Harrenstein, Example 1.
-    We add the empty set and express the same blocks as a violator space. -/
+/-! Gärtner et al., §3.1, pp. 9–10. See also Brandt and Harrenstein, Example 1.
+    The latter gives the corresponding choice on nonempty sets. -/
 namespace ThreePoints
 open Finset IntervalPriorityApplication
 
@@ -37,15 +37,32 @@ theorem cycle :
     Disjoint ({1} : Face) (v {0}) ∧ v {0} ≠ v {2} := by
   decide +kernel
 
-theorem no_priority :
-    ¬ ∃ p : Face → ℕ, ∀ S T : Face, T ⊆ S → pick S ≠ T → p (pick S) < p T := by
+theorem boundary_cycle :
+    ¬ ∃ p : Face → ℕ, ∀ S T : Face, S ≠ univ → T ⊆ S → pick S ≠ T → p (pick S) < p T := by
   rintro ⟨p, h⟩
-  have h₀ := h {0, 1} {1} (by decide) (by decide)
+  have h₀ := h {0, 1} {1} (by decide) (by decide) (by decide)
   rw [show pick {0, 1} = {0} by decide] at h₀
-  have h₁ := h {1, 2} {2} (by decide) (by decide)
+  have h₁ := h {1, 2} {2} (by decide) (by decide) (by decide)
   rw [show pick {1, 2} = {1} by decide] at h₁
-  have h₂ := h {0, 2} {0} (by decide) (by decide)
+  have h₂ := h {0, 2} {0} (by decide) (by decide) (by decide)
   rw [show pick {0, 2} = {2} by decide] at h₂
   exact (lt_trans h₀ h₁).not_ge h₂.le
+
+theorem no_priority :
+    ¬ ∃ p : Face → ℕ, ∀ S T : Face, T ⊆ S → pick S ≠ T → p (pick S) < p T := by
+  rintro ⟨p, hp⟩
+  exact boundary_cycle ⟨p, fun S T _ => hp S T⟩
+
+/- Both assignments on the boundary have interval fibers of rank at most two.
+   The identity admits decreasing-cardinality priorities. -/
+set_option maxHeartbeats 800000 in
+set_option synthInstance.maxSize 500 in
+theorem boundary :
+    (∀ S : Face, S ≠ univ → (pick S).card ≤ 2 ∧
+      ∀ T : Face, (T ≠ univ ∧ pick T = pick S) ↔ (pick S ⊆ T ∧ T ⊆ univ \ v S)) ∧
+    (∀ S : Face, S ≠ univ → S.card ≤ 2 ∧
+      ∀ T : Face, (T ≠ univ ∧ T = S) ↔ (S ⊆ T ∧ T ⊆ S)) ∧
+    (∀ S T : Face, S ≠ univ → T ⊆ S → S ≠ T → 3 - S.card < 3 - T.card) := by
+  decide +kernel
 
 end ThreePoints

@@ -63,6 +63,13 @@ import Paper
 #print axioms IntervalPriorityApplication.nondegenerate_iff
 #print axioms IntervalPriorityApplication.fibre
 #print axioms IntervalPriorityApplication.lp_value
+#print axioms IntervalPriorityApplication.ordered
+
+-- Paper/Cubes.lean
+#print axioms IntervalPriorityApplication.cut_by_restriction
+#print axioms IntervalPriorityApplication.cube_laws
+#print axioms IntervalPriorityApplication.first_block
+#print axioms IntervalPriorityApplication.ranks_iff_acyclic
 
 -- Paper/Intervals.lean
 #print axioms IntervalPriorityApplication.rule_iff
@@ -72,7 +79,9 @@ import Paper
 #print axioms ThreePoints.laws
 #print axioms ThreePoints.unique
 #print axioms ThreePoints.cycle
+#print axioms ThreePoints.boundary_cycle
 #print axioms ThreePoints.no_priority
+#print axioms ThreePoints.boundary
 
 -- Paper/Shelling.lean
 #print axioms IntervalPriorityApplication.reverse_inclusion

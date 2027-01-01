@@ -89,4 +89,43 @@ theorem lp_value (U : Finset X) (V : Finset X → Finset X)
       (disjoint_insert_left.mpr ⟨no, cons S hs⟩)
     exact lt.ne (eq.mpr keep)
 
+/-- A sublist I succeeds on J and is inclusion-minimal for this property. -/
+def MinimalSuccess (wins : Finset X → Finset X → Prop) (J I : Finset X) : Prop :=
+  I ⊆ J ∧ wins I J ∧ ∀ K ⊆ I, wins K J → K = I
+
+/-- Ordered-rule criterion on one finite list. A projective rule supplies
+    consistency, locality and the displayed success test. -/
+theorem ordered (U : Finset X) (V : Finset X → Finset X)
+    (wins : Finset X → Finset X → Prop)
+    (cons : ∀ S ⊆ U, Disjoint S (V S))
+    (loc : ∀ S T, S ⊆ T → T ⊆ U → Disjoint T (V S) → V S = V T)
+    (test : ∀ I J, I ⊆ J → J ⊆ U → (wins I J ↔ Disjoint J (V I)))
+    (unique : ∀ J ⊆ U, ∃! I, MinimalSuccess wins J I)
+    (size : ∀ J ⊆ U, ∀ I, MinimalSuccess wins J I → I.card ≤ 2) :
+    ∃ w : Finset X → ℤ, ∀ I J, I ⊆ J → J ⊆ U →
+      w I ≤ w J ∧ (w I = w J ↔ wins I J) := by
+  have ok : ∀ I J, I ⊆ J → J ⊆ U → (wins I J ↔ V I = V J) := by
+    intro I J ij ju
+    rw [test I J ij ju]
+    exact ⟨loc I J ij ju, fun e => e.symm ▸ cons J ju⟩
+  have iffB : ∀ J ⊆ U, ∀ I, Basis V J I ↔ MinimalSuccess wins J I := by
+    intro J ju I
+    constructor
+    · rintro ⟨ij, eq, minimal⟩
+      exact ⟨ij, (ok _ _ ij ju).mpr eq, fun K ki h =>
+        minimal K ki (((ok _ _ (ki.trans ij) ju).mp h).trans eq.symm)⟩
+    · rintro ⟨ij, win, minimal⟩
+      have eq := (ok _ _ ij ju).mp win
+      exact ⟨ij, eq, fun K ki e =>
+        minimal K ki ((ok _ _ (ki.trans ij) ju).mpr (e.trans eq))⟩
+  have one : ∀ J ⊆ U, ∃! I, Basis V J I := by
+    intro J ju
+    obtain ⟨I, hI, hi⟩ := unique J ju
+    exact ⟨I, (iffB J ju I).mpr hI,
+      fun K hk => hi K ((iffB J ju K).mp hk)⟩
+  obtain ⟨w, rank, _⟩ := lp_value U V cons loc one
+    (fun J ju I h => size J ju I ((iffB J ju I).mp h))
+  refine ⟨w, fun I J ij ju => ?_⟩
+  exact ⟨(rank _ _ ij ju).1, (rank _ _ ij ju).2.trans (ok _ _ ij ju).symm⟩
+
 end IntervalPriorityApplication
